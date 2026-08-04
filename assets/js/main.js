@@ -282,7 +282,6 @@
     form.addEventListener('submit', function (e) {
       // Sin backend: valida y confirma en el cliente.
       // Con Netlify Forms: quitar este preventDefault y añadir `netlify` al <form>.
-      e.preventDefault();
 
       var bad = null;
       fields.forEach(function (c) { if (!check(c) && !bad) bad = c; });
