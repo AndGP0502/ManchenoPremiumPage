@@ -279,9 +279,12 @@
       c.addEventListener('change', function () { if (c.type === 'checkbox') check(c); });
     });
 
+    var btn = $('button[type="submit"]', form);
+
     form.addEventListener('submit', function (e) {
-      // Sin backend: valida y confirma en el cliente.
-      // Con Netlify Forms: quitar este preventDefault y añadir `netlify` al <form>.
+      // Envío vía FormSubmit (AJAX): validamos en el cliente y mandamos
+      // los datos al correo configurado en el action del <form>.
+      e.preventDefault();
 
       var bad = null;
       fields.forEach(function (c) { if (!check(c) && !bad) bad = c; });
@@ -292,21 +295,42 @@
         return;
       }
 
-      form.classList.add('is-sent');
-      if (ok) ok.classList.add('is-on');
-      form.reset();
-      fields.forEach(function (c) {
-        var w = wrap(c);
-        if (w) w.classList.remove('is-bad');
-        c.removeAttribute('aria-invalid');
-        var slot = w && $('.field__err', w);
-        if (slot) slot.textContent = '';
-      });
-      clearTimeout(form._t);
-      form._t = setTimeout(function () {
-        form.classList.remove('is-sent');
-        if (ok) ok.classList.remove('is-on');
-      }, 9000);
+      if (btn) btn.disabled = true;
+
+      fetch(form.action, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: new FormData(form)
+      })
+        .then(function (res) { return res.json().catch(function () { return {}; }).then(function (data) { return { ok: res.ok, data: data }; }); })
+        .then(function (r) {
+          if (!r.ok) throw new Error((r.data && r.data.message) || 'Error al enviar');
+
+          // Éxito: mostramos confirmación y limpiamos el formulario.
+          form.classList.add('is-sent');
+          if (ok) { ok.textContent = 'Un asesor te contactará a la brevedad.'; ok.classList.add('is-on'); }
+          form.reset();
+          fields.forEach(function (c) {
+            var w = wrap(c);
+            if (w) w.classList.remove('is-bad');
+            c.removeAttribute('aria-invalid');
+            var slot = w && $('.field__err', w);
+            if (slot) slot.textContent = '';
+          });
+          clearTimeout(form._t);
+          form._t = setTimeout(function () {
+            form.classList.remove('is-sent');
+            if (ok) ok.classList.remove('is-on');
+          }, 9000);
+        })
+        .catch(function () {
+          // Fallo de red o servicio: avisamos sin perder los datos escritos.
+          if (ok) {
+            ok.textContent = 'No se pudo enviar. Revisa tu conexión e inténtalo de nuevo, o escríbenos por WhatsApp.';
+            ok.classList.add('is-on');
+          }
+        })
+        .then(function () { if (btn) btn.disabled = false; });
     });
   }
 })();

@@ -427,11 +427,31 @@
       </div>
 
       <!--
-        Formulario sin backend: valida y confirma en el cliente.
-        Para recibir envíos en Netlify Forms: agregar el atributo `netlify` al <form>
-        y quitar el e.preventDefault() señalado en assets/js/main.js.
+        ================================================================
+        CONFIGURACIÓN DEL CORREO DE DESTINO  (FormSubmit)
+        ----------------------------------------------------------------
+        Cambia SOLO el correo de abajo (dentro de action="...") por el
+        correo real donde quieres recibir las solicitudes.
+        Ejemplo:  action="https://formsubmit.co/ajax/asesor@empresa.com"
+
+        La PRIMERA vez que alguien envíe el formulario, FormSubmit te
+        mandará un correo de confirmación a esa dirección: ábrelo y pulsa
+        el botón para activar. A partir de ahí, todas las solicitudes te
+        llegarán automáticamente a tu correo.
+        ================================================================
       -->
-      <form class="form" id="form" name="contacto" netlify novalidate data-reveal style="--d:80ms">
+      <form class="form" id="form"
+            action="https://formsubmit.co/ajax/servicioalcliente@grupomancheno.com"
+            method="POST"
+            novalidate data-reveal style="--d:80ms">
+
+        <!-- Opciones de FormSubmit (no tocar) -->
+        <input type="hidden" name="_subject" value="Nueva solicitud — Seguro de Desgravamen">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <!-- Campo trampa anti-spam: si un bot lo rellena, el envío se descarta -->
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+
         <div class="form__grid">
           <div class="field field--full">
             <label for="nombre">Nombres y apellidos</label>
@@ -542,7 +562,10 @@
 <div class="dock" id="dock">
   <a class="btn btn--primary" href="#contacto">Solicitar asesoría</a>
   <a class="dock__wa" href="https://wa.me/593984717985?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20Seguro%20de%20Desgravamen." target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp">
-    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2zm5.8 14.2c-.2.6-1.3 1.2-1.9 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5.2.5.7 1.8.8 1.9.1.2.1.3 0 .5-.1.2-.1.3-.3.5l-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.１ １．４ ２．４ １．５．３．１．５．１．６－．１．２－．２．７－．８．９－１．１．２－．３．４－．２．６－１．１．２－３０００００００００００００００００００００００７８９９９９９９９９９９９９９９９９９９９９９８８８８８８８８８８８８８８８８８８８８８８７７７７７７７７７７７７７７７７７７７７７６６６６６６６６６６６６６６６６６６６６５５５５５５５５５５５５５５５５５５５５４４４４４４４４４４４４４４４４４４４３３３３３３３３３３３３３３３３３３２２２２２２２２２２２２２２２２２２１１１１１１１１１１１１１１１１１１００００００₀₀₀₀₀₀₀₀₀₀₀₀₀₀₀₀₀₀₀₀₀₁₁₁₁₁₁₁₁₁₁₁₁₁₁₁₁₁₁₁₂₂₂₂₂₂₂₂₂₂₂₂₂₂₂₂₂₂₃₃₃₃₃₃₃₃₃₃₃₄₄₄₄₄₄₄₄₄₄₅₅₅₅₅₅₅₅₅₶₶₶₶₶₶₶₶.setTexture(null);
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2zm5.8 14.2c-.2.6-1.3 1.2-1.9 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5.2.5.7 1.8.8 1.9.1.2.1.3 0 .5-.1.2-.1.3-.3.5l-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.6-.1.2.1 1.5.7 1.7.8.2.1.4.2.4.3.1.2.1.7-.1 1.2z"/></svg>
+  </a>
+</div>
 
+<script src="assets/js/main.js" defer></script>
 </body>
 </html>
