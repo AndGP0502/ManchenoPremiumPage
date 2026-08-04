@@ -1,5 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#031f52"></rect>
-  <path d="M32 13 46 18.6v11.6c0 10.3-6.1 16.4-14 18.8-7.9-2.4-14-8.5-14-18.8V18.6z" fill="none" stroke="#ff650f" stroke-width="3" stroke-linejoin="round"></path>
-  <path d="M24 41V25.5l8 8 8-8V41" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+<?xml version="1.0" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 20010904//EN"
+ "http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd">
+<svg version="1.0" xmlns="http://www.w3.org/2000/svg"
+ width="96.000000pt" height="87.000000pt" viewBox="0 0 96.000000 87.000000"
+ preserveAspectRatio="xMidYMid meet">
+
+<g transform="translate(0.000000,87.000000) scale(0.100000,-0.100000)"
+fill="#000000" stroke="none">
+<path d="M409 848 c-31 -17 -65 -69 -220 -337 -174 -299 -184 -319 -184 -368
+0 -60 23 -99 76 -125 31 -16 71 -18 399 -18 328 0 368 2 399 18 53 26 76 65
+76 125 0 46 -8 66 -74 178 l-74 127 -46 5 c-109 12 -256 -39 -354 -124 -26
+-23 -46 -43 -44 -45 2 -2 24 4 48 15 52 23 182 51 237 51 38 0 39 -1 85 -84
+29 -50 45 -90 41 -100 -5 -14 -37 -16 -294 -16 -260 0 -288 2 -294 17 -6 15
+59 137 227 421 63 109 73 108 143 -13 29 -49 54 -93 56 -96 2 -3 41 -3 89 0
+l85 6 -99 171 c-82 142 -106 176 -137 193 -48 27 -95 26 -141 -1z"/>
+</g>
 </svg>
