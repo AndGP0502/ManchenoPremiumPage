@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&amp;display=swap">
+  <style>
+    body{margin:0}
+    a{color:inherit;text-decoration:none}
+    input,select,textarea{font-family:'Poppins',sans-serif}
+    input:focus,select:focus,textarea:focus{outline:none;border-color:#0756ca!important;box-shadow:0 0 0 4px rgba(7,86,202,0.1)}
+    @keyframes pulse{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.55)}}
+  </style>
+</helmet>
+
+<div style="font-family:'Poppins',sans-serif;color:#182238;background:#fff;position:relative">
+
+  <header style="position:fixed;top:0;left:0;width:100%;z-index:1000;padding:{{ headerPad }};background:{{ headerBg }};box-shadow:{{ headerShadow }};transition:all 0.3s ease">
+    <div style="max-width:1180px;margin:0 auto;padding:0 20px;display:flex;align-items:center;justify-content:space-between;gap:30px">
+      <a href="#inicio" style="display:flex;align-items:center;gap:12px;color:{{ headerColor }};font-weight:800">
+        <span style="display: grid; width: 44px; height: 44px; place-items: center; border-radius: 14px; background: url(&quot;./logo-grande-sin-findo-msdqmeyb-dech.png&quot;) center / cover no-repeat; color: #fff">
+          
+        </span>
+        <span style="display:flex;flex-direction:column;line-height:1.1">
+          Grupo Mancheno
+          <small style="margin-top:3px;color:#ff650f;font-size:11px;letter-spacing:0.04em;text-transform:uppercase;font-weight:600">Más que seguros, tu mejor amigo</small>
+        </span>
+      </a>
+      <nav style="display:{{ navDisplay }};align-items:center;gap:26px">
+        <a href="#cobertura" style="color:{{ headerColor }};font-size:14px;font-weight:600">¿A quién cubre?</a>
+        <a href="#beneficios" style="color:{{ headerColor }};font-size:14px;font-weight:600">Coberturas</a>
+        <a href="#documentos" style="color:{{ headerColor }};font-size:14px;font-weight:600">Documentos</a>
+        <a href="#edades" style="color:{{ headerColor }};font-size:14px;font-weight:600">Edades</a>
+        <a href="#contacto" style="padding:11px 20px;border-radius:999px;background:#ff650f;color:#fff;font-size:14px;font-weight:600">Solicitar asesoría</a>
+      </nav>
+      <button onClick="{{ toggleMenu }}" style="display:none;width:44px;height:44px;border:0;border-radius:12px;background:rgba(0,0,0,0.06);color:{{ headerColor }};font-size:18px;cursor:pointer">☰</button>
+    </div>
+  </header>
+
+  <section id="inicio" style="position:relative;overflow:hidden;padding:{{ heroPad }};background:radial-gradient(circle at 80% 25%,rgba(43,142,255,0.32),transparent 28%),linear-gradient(130deg,#031f52 0%,#073d98 52%,#0870df 100%)">
+    <div style="max-width:1180px;margin:0 auto;position:relative;z-index:2;display:grid;grid-template-columns:{{ grid2 }};align-items:center;gap:60px">
+      <div style="color:#fff">
+        <div style="display:inline-flex;align-items:center;gap:9px;margin-bottom:22px;padding:9px 16px;border:1px solid rgba(255,255,255,0.24);border-radius:999px;background:rgba(255,255,255,0.1);font-size:13px;font-weight:600">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="1.7"><path d="M4 11l8-7 8 7"></path><path d="M6 10v9h12v-9"></path></svg>
+          Seguro de Desgravamen
+        </div>
+        <h1 style="max-width:640px;margin:0 0 20px;font-size:{{ h1Size }};font-weight:800;letter-spacing:-0.03em;line-height:1.1">Tu crédito<br><span style="color:#ff650f">protegido</span></h1>
+        <p style="max-width:560px;margin:0 0 28px;color:rgba(255,255,255,0.86);font-size:17px;line-height:1.6">Protege el saldo pendiente de tu crédito y brinda tranquilidad a tu familia ante fallecimiento, incapacidad, enfermedades catastróficas o desempleo involuntario, según las condiciones de la póliza.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:14px;margin-bottom:32px">
+          <a href="#contacto" style="display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;background:linear-gradient(135deg,#ff650f,#f4510b);color:#fff;font-weight:700;box-shadow:0 12px 28px rgba(244,81,11,0.3)">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="1.8"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20c0-4 3-7 7-7s7 3 7 7"></path></svg>
+            Solicitar información
+          </a>
+          <a href="#beneficios" style="display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;border:2px solid rgba(255,255,255,0.55);color:#fff;font-weight:700">
+            Ver coberturas
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="1.8"><path d="M12 5v14M6 13l6 6 6-6"></path></svg>
+          </a>
+        </div>
+        <ul style="margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:18px 26px">
+          <li style="display:flex;align-items:center;gap:8px;color:rgba(255,255,255,0.92);font-size:14px;font-weight:600">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#72e3a5" stroke-width="1.8"><circle cx="12" cy="12" r="9"></circle><polyline points="16 9 10.5 15 8 12.5"></polyline></svg>
+            Protección para tu crédito
+          </li>
+          <li style="display:flex;align-items:center;gap:8px;color:rgba(255,255,255,0.92);font-size:14px;font-weight:600">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#72e3a5" stroke-width="1.8"><circle cx="12" cy="12" r="9"></circle><polyline points="16 9 10.5 15 8 12.5"></polyline></svg>
+            Respaldo para tu familia
+          </li>
+          <li style="display:flex;align-items:center;gap:8px;color:rgba(255,255,255,0.92);font-size:14px;font-weight:600">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#72e3a5" stroke-width="1.8"><circle cx="12" cy="12" r="9"></circle><polyline points="16 9 10.5 15 8 12.5"></polyline></svg>
+            Asesoría personalizada
+          </li>
+        </ul>
+      </div>
+      <div style="position:relative;min-height:400px">
+        <div style="position:relative;z-index:2;height:460px;border-radius:{{ imgRadius }};overflow:hidden;border:8px solid rgba(255,255,255,0.17);background:repeating-linear-gradient(135deg,#0f3f80 0 14px,#0d3670 14px 28px);box-shadow:0 28px 70px rgba(3,31,82,0.35)">
+          <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: url(&quot;./husband-and-wife-parents-with-two-little-msdql7nt-rd2w.jpg&quot;) center / cover no-repeat"></div>
+        </div>
+        <div style="position:absolute;z-index:4;bottom:28px;left:26px;display:grid;width:90px;height:90px;place-items:center;border:6px solid rgba(255,255,255,0.85);border-radius:26px;background:linear-gradient(145deg,#0756ca,#031f52);transform:rotate(-7deg);box-shadow:0 18px 45px rgba(3,31,82,0.14)">
+          <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#fff" stroke-width="1.6"><path d="M4 11l8-7 8 7"></path><path d="M6 10v9h12v-9"></path></svg>
+        </div>
+      </div>
+    </div>
+    <svg viewBox="0 0 1440 100" preserveAspectRatio="none" style="position:absolute;left:0;right:0;bottom:-1px;width:100%;height:70px;display:{{ waveDisplay }}"><path fill="#fff" d="M0,64L80,69.3C160,75,320,85,480,80C640,75,800,53,960,48C1120,43,1280,53,1360,58.7L1440,64V101H0Z"></path></svg>
+  </section>
+
+  <div style="position:relative;z-index:5;margin-top:-20px">
+    <div style="max-width:1180px;margin:0 auto;padding:0 20px">
+      <div style="display:grid;grid-template-columns:{{ grid4 }};overflow:hidden;border-radius:22px;background:#fff;box-shadow:0 18px 45px rgba(3,31,82,0.14)">
+        <div style="display:flex;align-items:center;gap:14px;padding:24px;border-right:1px solid #edf1f5">
+          <span style="display:grid;flex:none;width:46px;height:46px;place-items:center;border-radius:14px;background:#eaf3ff;color:#073d98"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21c-3 0-5-2-5-5 0-3 2-5 3-8 1 2 2 3 2 5 1-1 1-3 0-5 3 2 5 5 5 8 0 3-2 5-5 5z"></path></svg></span>
+          <div><strong style="display:block;color:#031f52;font-size:14px">Fallecimiento</strong><span style="color:#4f5b70;font-size:12px">Saldo insoluto del crédito</span></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:14px;padding:24px;border-right:1px solid #edf1f5">
+          <span style="display:grid;flex:none;width:46px;height:46px;place-items:center;border-radius:14px;background:#eaf3ff;color:#073d98"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="5" r="1.6"></circle><path d="M12 8v4M5 10l7 1 7-1M9 21l3-7 3 7"></path></svg></span>
+          <div><strong style="display:block;color:#031f52;font-size:14px">Incapacidad</strong><span style="color:#4f5b70;font-size:12px">Total y permanente</span></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:14px;padding:24px;border-right:1px solid #edf1f5">
+          <span style="display:grid;flex:none;width:46px;height:46px;place-items:center;border-radius:14px;background:#eaf3ff;color:#073d98"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h4l2-7 4 14 2-7h6"></path></svg></span>
+          <div><strong style="display:block;color:#031f52;font-size:14px">Enfermedades</strong><span style="color:#4f5b70;font-size:12px">Catastróficas</span></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:14px;padding:24px">
+          <span style="display:grid;flex:none;width:46px;height:46px;place-items:center;border-radius:14px;background:#eaf3ff;color:#073d98"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="8" width="18" height="11" rx="1"></rect><path d="M8 8V6c0-1 .8-1.8 1.8-1.8h4.4C15.2 4.2 16 5 16 6v2"></path></svg></span>
+          <div><strong style="display:block;color:#031f52;font-size:14px">Desempleo</strong><span style="color:#4f5b70;font-size:12px">Hasta 3 cuotas</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="cobertura" style="padding:{{ sectionPad }}">
+    <div style="max-width:1180px;margin:0 auto">
+      <div style="max-width:700px;margin:0 auto 50px;text-align:center">
+        <span style="display:inline-flex;align-items:center;gap:8px;margin-bottom:14px;padding:8px 15px;border-radius:999px;background:#eaf3ff;color:#073d98;font-size:12px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="9" cy="8" r="3"></circle><path d="M3 20c0-3.5 2.5-6 6-6s6 2.5 6 6"></path><circle cx="17" cy="9" r="2.3"></circle><path d="M15.5 13c2.6.2 4.5 2.4 4.5 5"></path></svg>
+          Personas aseguradas
+        </span>
+        <h2 style="font-size:{{ h2Size }};font-weight:800;color:#031f52;margin:0 0 14px">¿A quién cubre?</h2>
+        <p style="color:#4f5b70;font-size:16px;margin:0">La aplicación de las coberturas dependerá del tipo de crédito y de las condiciones establecidas en la póliza.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:{{ grid3 }};gap:24px">
+        <div style="padding:30px;border:1px solid #edf1f5;border-radius:{{ cardRadius }};box-shadow:0 8px 24px rgba(3,31,82,0.08)">
+          <div style="display:grid;width:56px;height:56px;place-items:center;margin-bottom:18px;border-radius:16px;background:#edf9f1;color:#15753a"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l7 3v6c0 5-3 8-7 9-4-1-7-4-7-9V6l7-3z"></path><path d="M9 12l2 2 4-4"></path></svg></div>
+          <h3 style="margin:0 0 10px;color:#031f52;font-size:18px">Titular del crédito</h3>
+          <p style="margin:0;color:#4f5b70;font-size:14px">Protege al deudor o titular principal que mantiene la obligación crediticia.</p>
+        </div>
+        <div style="padding:30px;border:1px solid #edf1f5;border-radius:{{ cardRadius }};box-shadow:0 8px 24px rgba(3,31,82,0.08)">
+          <div style="display:grid;width:56px;height:56px;place-items:center;margin-bottom:18px;border-radius:16px;background:#eaf3ff;color:#073d98"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="8" r="2.8"></circle><path d="M3 20c0-3.2 2.4-5.5 6-5.5s6 2.3 6 5.5"></path><circle cx="17" cy="9" r="2.1"></circle><path d="M15.5 14.6c2.3.3 4 2.1 4 5.4"></path></svg></div>
+          <h3 style="margin:0 0 10px;color:#031f52;font-size:18px">Titular y cónyuge</h3>
+          <p style="margin:0;color:#4f5b70;font-size:14px">Puede incluir al cónyuge o conviviente en unión de hecho legalmente reconocida, según la póliza.</p>
+        </div>
+        <div style="padding:30px;border:1px solid #edf1f5;border-radius:{{ cardRadius }};box-shadow:0 8px 24px rgba(3,31,82,0.08)">
+          <div style="display:grid;width:56px;height:56px;place-items:center;margin-bottom:18px;border-radius:16px;background:#fff1e8;color:#ff650f"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 11l8-7 8 7"></path><path d="M6 10v9h12v-9"></path></svg></div>
+          <h3 style="margin:0 0 10px;color:#031f52;font-size:18px">Créditos hipotecarios</h3>
+          <p style="margin:0;color:#4f5b70;font-size:14px">En determinados productos puede aplicar únicamente para el deudor del crédito hipotecario.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="beneficios" style="padding:{{ sectionPad }};background:#f6f8fb">
+    <div style="max-width:1180px;margin:0 auto">
+      <div style="max-width:700px;margin:0 auto 50px;text-align:center">
+        <span style="display:inline-flex;align-items:center;gap:8px;margin-bottom:14px;padding:8px 15px;border-radius:999px;background:#eaf3ff;color:#073d98;font-size:12px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l7 3v6c0 5-3 8-7 9-4-1-7-4-7-9V6l7-3z"></path></svg>
+          Beneficios principales
+        </span>
+        <h2 style="font-size:{{ h2Size }};font-weight:800;color:#031f52;margin:0 0 14px">Coberturas del seguro</h2>
+        <p style="color:#4f5b70;font-size:16px;margin:0">El Seguro de Desgravamen ayuda a responder ante eventos que podrían afectar el cumplimiento de la obligación.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:{{ grid4 }};gap:20px">
+        <div style="position:relative;min-height:250px;padding:28px;border-radius:{{ cardRadius }};background:#fff;box-shadow:0 8px 24px rgba(3,31,82,0.08)">
+          <div style="position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#0756ca,#ff650f);border-radius:{{ cardRadius }} {{ cardRadius }} 0 0"></div>
+          <div style="display:grid;width:52px;height:52px;place-items:center;margin:8px 0 16px;border-radius:16px;background:#eaf3ff;color:#073d98"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21c-3 0-5-2-5-5 0-3 2-5 3-8 1 2 2 3 2 5 1-1 1-3 0-5 3 2 5 5 5 8 0 3-2 5-5 5z"></path></svg></div>
+          <h3 style="margin:0 0 10px;color:#031f52;font-size:16px">Muerte por cualquier causa</h3>
+          <p style="margin:0;color:#4f5b70;font-size:13.5px">Cubre el saldo insoluto del crédito conforme a las condiciones de la póliza.</p>
+          <span style="display:inline-flex;margin-top:16px;padding:6px 11px;border-radius:999px;background:#eaf3ff;color:#073d98;font-size:11px;font-weight:700">Sin deducible</span>
+        </div>
+        <div style="position:relative;min-height:250px;padding:28px;border-radius:{{ cardRadius }};background:#fff;box-shadow:0 8px 24px rgba(3,31,82,0.08)">
+          <div style="position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#0756ca,#ff650f);border-radius:{{ cardRadius }} {{ cardRadius }} 0 0"></div>
+          <div style="display:grid;width:52px;height:52px;place-items:center;margin:8px 0 16px;border-radius:16px;background:#eaf3ff;color:#073d98"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="5" r="1.6"></circle><path d="M12 8v4M5 10l7 1 7-1M9 21l3-7 3 7"></path></svg></div>
+          <h3 style="margin:0 0 10px;color:#031f52;font-size:16px">Incapacidad total y permanente</h3>
+          <p style="margin:0;color:#4f5b70;font-size:13.5px">Cubre el saldo insoluto cuando se determina una incapacidad total y permanente.</p>
+          <span style="display:inline-flex;margin-top:16px;padding:6px 11px;border-radius:999px;background:#eaf3ff;color:#073d98;font-size:11px;font-weight:700">Sin deducible</span>
+        </div>
+        <div style="position:relative;min-height:250px;padding:28px;border-radius:{{ cardRadius }};background:#fff;box-shadow:0 8px 24px rgba(3,31,82,0.08)">
+          <div style="position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#0756ca,#ff650f);border-radius:{{ cardRadius }} {{ cardRadius }} 0 0"></div>
+          <div style="display:grid;width:52px;height:52px;place-items:center;margin:8px 0 16px;border-radius:16px;background:#eaf3ff;color:#073d98"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12h4l2-7 4 14 2-7h6"></path></svg></div>
+          <h3 style="margin:0 0 10px;color:#031f52;font-size:16px">Enfermedades catastróficas</h3>
+          <p style="margin:0;color:#4f5b70;font-size:13.5px">Cobertura del saldo insoluto ante diagnósticos contemplados en la póliza vigente.</p>
+          <span style="display:inline-flex;margin-top:16px;padding:6px 11px;border-radius:999px;background:#eaf3ff;color:#073d98;font-size:11px;font-weight:700">Según plan contratado</span>
+        </div>
+        <div style="position:relative;min-height:250px;padding:28px;border-radius:{{ cardRadius }};background:#fff;box-shadow:0 8px 24px rgba(3,31,82,0.08)">
+          <div style="position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#0756ca,#ff650f);border-radius:{{ cardRadius }} {{ cardRadius }} 0 0"></div>
+          <div style="display:grid;width:52px;height:52px;place-items:center;margin:8px 0 16px;border-radius:16px;background:#fff1e8;color:#ff650f"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="8" width="18" height="11" rx="1"></rect><path d="M8 8V6c0-1 .8-1.8 1.8-1.8h4.4C15.2 4.2 16 5 16 6v2"></path></svg></div>
+          <h3 style="margin:0 0 10px;color:#031f52;font-size:16px">Desempleo involuntario</h3>
+          <p style="margin:0;color:#4f5b70;font-size:13.5px">Aplica para el titular y cubre hasta 3 cuotas del crédito, con un máximo de USD 700.</p>
+          <span style="display:inline-flex;margin-top:16px;padding:6px 11px;border-radius:999px;background:#fff1e8;color:#f4510b;font-size:11px;font-weight:700">2 meses de deducible</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="siniestro" style="position:relative;overflow:hidden;padding:{{ sectionPad }};background:radial-gradient(circle at 10% 20%,rgba(255,255,255,0.12),transparent 25%),linear-gradient(135deg,#031f52,#0756ca);color:#fff">
+    <div style="max-width:1180px;margin:0 auto">
+      <div style="max-width:700px;margin:0 auto 50px;text-align:center">
+        <span style="display:inline-flex;align-items:center;gap:8px;margin-bottom:14px;padding:8px 15px;border-radius:999px;background:rgba(255,255,255,0.13);color:#fff;font-size:12px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3.5 2"></path></svg>
+          Plazos importantes
+        </span>
+        <h2 style="font-size:{{ h2Size }};font-weight:800;color:#fff;margin:0 0 14px">Aviso del siniestro</h2>
+        <p style="color:rgba(255,255,255,0.82);font-size:16px;margin:0">Reporta el evento y presenta la documentación dentro de los tiempos establecidos para cada cobertura.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:{{ grid4 }};gap:20px">
+        <div style="padding:28px;border:1px solid rgba(255,255,255,0.17);border-radius:{{ cardRadius }};background:rgba(255,255,255,0.1)">
+          <div style="display:grid;width:48px;height:48px;place-items:center;margin-bottom:16px;border-radius:15px;background:#ff650f"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="1.7"><path d="M12 21c-3 0-5-2-5-5 0-3 2-5 3-8 1 2 2 3 2 5 1-1 1-3 0-5 3 2 5 5 5 8 0 3-2 5-5 5z"></path></svg></div>
+          <h3 style="margin:0 0 8px;font-size:16px">Fallecimiento</h3>
+          <p style="margin:0;color:rgba(255,255,255,0.78);font-size:13.5px">Hasta 3 años desde la fecha del fallecimiento.</p>
+        </div>
+        <div style="padding:28px;border:1px solid rgba(255,255,255,0.17);border-radius:{{ cardRadius }};background:rgba(255,255,255,0.1)">
+          <div style="display:grid;width:48px;height:48px;place-items:center;margin-bottom:16px;border-radius:15px;background:#ff650f"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="1.7"><circle cx="12" cy="5" r="1.6"></circle><path d="M12 8v4M5 10l7 1 7-1M9 21l3-7 3 7"></path></svg></div>
+          <h3 style="margin:0 0 8px;font-size:16px">Incapacidad</h3>
+          <p style="margin:0;color:rgba(255,255,255,0.78);font-size:13.5px">Hasta 90 días desde la fecha formal de la incapacidad total y permanente.</p>
+        </div>
+        <div style="padding:28px;border:1px solid rgba(255,255,255,0.17);border-radius:{{ cardRadius }};background:rgba(255,255,255,0.1)">
+          <div style="display:grid;width:48px;height:48px;place-items:center;margin-bottom:16px;border-radius:15px;background:#ff650f"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="1.7"><path d="M3 12h4l2-7 4 14 2-7h6"></path></svg></div>
+          <h3 style="margin:0 0 8px;font-size:16px">Enfermedad catastrófica</h3>
+          <p style="margin:0;color:rgba(255,255,255,0.78);font-size:13.5px">Hasta 90 días desde la fecha de diagnóstico.</p>
+        </div>
+        <div style="padding:28px;border:1px solid rgba(255,255,255,0.17);border-radius:{{ cardRadius }};background:rgba(255,255,255,0.1)">
+          <div style="display:grid;width:48px;height:48px;place-items:center;margin-bottom:16px;border-radius:15px;background:#ff650f"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="1.7"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4M9 12h6M9 16h6"></path></svg></div>
+          <h3 style="margin:0 0 8px;font-size:16px">Desempleo involuntario</h3>
+          <p style="margin:0;color:rgba(255,255,255,0.78);font-size:13.5px">Hasta 90 días desde la fecha del despido.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="documentos" style="padding:{{ sectionPad }}">
+    <div style="max-width:1180px;margin:0 auto">
+      <div style="max-width:700px;margin:0 auto 50px;text-align:center">
+        <span style="display:inline-flex;align-items:center;gap:8px;margin-bottom:14px;padding:8px 15px;border-radius:999px;background:#eaf3ff;color:#073d98;font-size:12px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+          Requisitos
+        </span>
+        <h2 style="font-size:{{ h2Size }};font-weight:800;color:#031f52;margin:0 0 14px">Documentos principales</h2>
+        <p style="color:#4f5b70;font-size:16px;margin:0">La aseguradora podrá solicitar documentos adicionales para verificar el evento y procesar la indemnización.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:{{ grid2 }};gap:22px">
+        <div style="display:grid;grid-template-columns:auto 1fr;gap:20px;padding:27px;border:1px solid #edf1f5;border-radius:{{ cardRadius }};box-shadow:0 8px 24px rgba(3,31,82,0.08)">
+          <div style="display:grid;width:52px;height:52px;place-items:center;border-radius:16px;background:#eaf3ff;color:#073d98"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21c-3 0-5-2-5-5 0-3 2-5 3-8 1 2 2 3 2 5 1-1 1-3 0-5 3 2 5 5 5 8 0 3-2 5-5 5z"></path></svg></div>
+          <div>
+            <h3 style="margin:0 0 12px;color:#031f52;font-size:16px">Fallecimiento</h3>
+            <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px">
+              <li style="display:flex;gap:8px;font-size:13.5px;color:#4f5b70"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#15753a" stroke-width="2" style="margin-top:2px;flex:none"><polyline points="20 6 9 17 4 12"></polyline></svg>Formulario de aviso de siniestro.</li>
+              <li style="display:flex;gap:8px;font-size:13.5px;color:#4f5b70"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#15753a" stroke-width="2" style="margin-top:2px;flex:none"><polyline points="20 6 9 17 4 12"></polyline></svg>Certificado de defunción.</li>
+              <li style="display:flex;gap:8px;font-size:13.5px;color:#4f5b70"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#15753a" stroke-width="2" style="margin-top:2px;flex:none"><polyline points="20 6 9 17 4 12"></polyline></svg>Cédula del asegurado.</li>
+            </ul>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:auto 1fr;gap:20px;padding:27px;border:1px solid #edf1f5;border-radius:{{ cardRadius }};box-shadow:0 8px 24px rgba(3,31,82,0.08)">
+          <div style="display:grid;width:52px;height:52px;place-items:center;border-radius:16px;background:#eaf3ff;color:#073d98"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="5" r="1.6"></circle><path d="M12 8v4M5 10l7 1 7-1M9 21l3-7 3 7"></path></svg></div>
+          <div>
+            <h3 style="margin:0 0 12px;color:#031f52;font-size:16px">Incapacidad total y permanente</h3>
+            <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px">
+              <li style="display:flex;gap:8px;font-size:13.5px;color:#4f5b70"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#15753a" stroke-width="2" style="margin-top:2px;flex:none"><polyline points="20 6 9 17 4 12"></polyline></svg>Formulario de aviso.</li>
+              <li style="display:flex;gap:8px;font-size:13.5px;color:#4f5b70"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#15753a" stroke-width="2" style="margin-top:2px;flex:none"><polyline points="20 6 9 17 4 12"></polyline></svg>Cédula e historia clínica.</li>
+              <li style="display:flex;gap:8px;font-size:13.5px;color:#4f5b70"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#15753a" stroke-width="2" style="margin-top:2px;flex:none"><polyline points="20 6 9 17 4 12"></polyline></svg>Certificado del MSP o resolución del IESS.</li>
+            </ul>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:auto 1fr;gap:20px;padding:27px;border:1px solid #edf1f5;border-radius:{{ cardRadius }};box-shadow:0 8px 24px rgba(3,31,82,0.08)">
+          <div style="display:grid;width:52px;height:52px;place-items:center;border-radius:16px;background:#eaf3ff;color:#073d98"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12h4l2-7 4 14 2-7h6"></path></svg></div>
+          <div>
+            <h3 style="margin:0 0 12px;color:#031f52;font-size:16px">Enfermedades catastróficas</h3>
+            <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px">
+              <li style="display:flex;gap:8px;font-size:13.5px;color:#4f5b70"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#15753a" stroke-width="2" style="margin-top:2px;flex:none"><polyline points="20 6 9 17 4 12"></polyline></svg>Formulario de aviso.</li>
+              <li style="display:flex;gap:8px;font-size:13.5px;color:#4f5b70"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#15753a" stroke-width="2" style="margin-top:2px;flex:none"><polyline points="20 6 9 17 4 12"></polyline></svg>Historia clínica.</li>
+              <li style="display:flex;gap:8px;font-size:13.5px;color:#4f5b70"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#15753a" stroke-width="2" style="margin-top:2px;flex:none"><polyline points="20 6 9 17 4 12"></polyline></svg>Cédula del asegurado.</li>
+            </ul>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:auto 1fr;gap:20px;padding:27px;border:1px solid #edf1f5;border-radius:{{ cardRadius }};box-shadow:0 8px 24px rgba(3,31,82,0.08)">
+          <div style="display:grid;width:52px;height:52px;place-items:center;border-radius:16px;background:#fff1e8;color:#ff650f"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="8" width="18" height="11" rx="1"></rect><path d="M8 8V6c0-1 .8-1.8 1.8-1.8h4.4C15.2 4.2 16 5 16 6v2"></path></svg></div>
+          <div>
+            <h3 style="margin:0 0 12px;color:#031f52;font-size:16px">Desempleo involuntario</h3>
+            <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px">
+              <li style="display:flex;gap:8px;font-size:13.5px;color:#4f5b70"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#15753a" stroke-width="2" style="margin-top:2px;flex:none"><polyline points="20 6 9 17 4 12"></polyline></svg>Formulario y acta de finiquito.</li>
+              <li style="display:flex;gap:8px;font-size:13.5px;color:#4f5b70"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#15753a" stroke-width="2" style="margin-top:2px;flex:none"><polyline points="20 6 9 17 4 12"></polyline></svg>Aviso de entrada y salida del IESS.</li>
+              <li style="display:flex;gap:8px;font-size:13.5px;color:#4f5b70"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#15753a" stroke-width="2" style="margin-top:2px;flex:none"><polyline points="20 6 9 17 4 12"></polyline></svg>Historial laboral y certificado de afiliación.</li>
+              <li style="display:flex;gap:8px;font-size:13.5px;color:#4f5b70"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#15753a" stroke-width="2" style="margin-top:2px;flex:none"><polyline points="20 6 9 17 4 12"></polyline></svg>Tabla de amortización.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="edades" style="padding:{{ sectionPad }};background:#f6f8fb">
+    <div style="max-width:1180px;margin:0 auto">
+      <div style="max-width:700px;margin:0 auto 50px;text-align:center">
+        <span style="display:inline-flex;align-items:center;gap:8px;margin-bottom:14px;padding:8px 15px;border-radius:999px;background:#eaf3ff;color:#073d98;font-size:12px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="16" rx="1"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>
+          Condiciones de ingreso
+        </span>
+        <h2 style="font-size:{{ h2Size }};font-weight:800;color:#031f52;margin:0 0 14px">Edades de cobertura</h2>
+        <p style="color:#4f5b70;font-size:16px;margin:0">Los límites pueden variar de acuerdo con el monto, producto crediticio y grupo asegurado.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:{{ grid4 }};gap:18px">
+        <div style="padding:26px;border:1px solid rgba(21,117,58,0.25);border-radius:{{ cardRadius }};background:#edf9f1">
+          <h3 style="margin:0 0 4px;color:#031f52;font-size:16px">Grupo 1</h3>
+          <span style="display:block;margin-bottom:16px;color:#f4510b;font-size:12px;font-weight:700">Créditos hasta USD 200.000</span>
+          <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px">
+            <li style="display:flex;gap:8px;font-size:13px;color:#4f5b70"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#15753a" stroke-width="2" style="flex:none"><polyline points="20 6 9 17 4 12"></polyline></svg>Ingreso: 18 a 75 años.</li>
+            <li style="display:flex;gap:8px;font-size:13px;color:#4f5b70"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#15753a" stroke-width="2" style="flex:none"><polyline points="20 6 9 17 4 12"></polyline></svg>Permanencia hasta 80 años.</li>
+            <li style="display:flex;gap:8px;font-size:13px;color:#4f5b70"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#15753a" stroke-width="2" style="flex:none"><polyline points="20 6 9 17 4 12"></polyline></svg>Incapacidad hasta 70 años.</li>
+          </ul>
+        </div>
+        <div style="padding:26px;border:1px solid #edf1f5;border-radius:{{ cardRadius }};background:#fff">
+          <h3 style="margin:0 0 4px;color:#031f52;font-size:16px">Grupo 2</h3>
+          <span style="display:block;margin-bottom:16px;color:#f4510b;font-size:12px;font-weight:700">Créditos hasta USD 30.000</span>
+          <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px">
+            <li style="display:flex;gap:8px;font-size:13px;color:#4f5b70"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#15753a" stroke-width="2" style="flex:none"><polyline points="20 6 9 17 4 12"></polyline></svg>Ingreso: 75 años y 1 día a 80 años.</li>
+            <li style="display:flex;gap:8px;font-size:13px;color:#4f5b70"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#15753a" stroke-width="2" style="flex:none"><polyline points="20 6 9 17 4 12"></polyline></svg>Permanencia hasta 80 años.</li>
+            <li style="display:flex;gap:8px;font-size:13px;color:#4f5b70"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#d52b20" stroke-width="2" style="flex:none"><path d="M9 9l6 6M15 9l-6 6"></path></svg>Sin cobertura de incapacidad.</li>
+          </ul>
+        </div>
+        <div style="padding:26px;border:1px solid #edf1f5;border-radius:{{ cardRadius }};background:#fff">
+          <h3 style="margin:0 0 4px;color:#031f52;font-size:16px">Grupo 3</h3>
+          <span style="display:block;margin-bottom:16px;color:#f4510b;font-size:12px;font-weight:700">Créditos hasta USD 2.000</span>
+          <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px">
+            <li style="display:flex;gap:8px;font-size:13px;color:#4f5b70"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#15753a" stroke-width="2" style="flex:none"><polyline points="20 6 9 17 4 12"></polyline></svg>Ingreso: 80 años y 1 día a 85 años.</li>
+            <li style="display:flex;gap:8px;font-size:13px;color:#4f5b70"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#15753a" stroke-width="2" style="flex:none"><polyline points="20 6 9 17 4 12"></polyline></svg>Permanencia hasta 85 años.</li>
+            <li style="display:flex;gap:8px;font-size:13px;color:#4f5b70"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#d52b20" stroke-width="2" style="flex:none"><path d="M9 9l6 6M15 9l-6 6"></path></svg>Sin cobertura de incapacidad.</li>
+          </ul>
+        </div>
+        <div style="padding:26px;border:1px solid #edf1f5;border-radius:{{ cardRadius }};background:#fff">
+          <h3 style="margin:0 0 4px;color:#031f52;font-size:16px">Anticipo de sueldo</h3>
+          <span style="display:block;margin-bottom:16px;color:#f4510b;font-size:12px;font-weight:700">Cobertura hasta USD 3.000</span>
+          <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px">
+            <li style="display:flex;gap:8px;font-size:13px;color:#4f5b70"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#15753a" stroke-width="2" style="flex:none"><polyline points="20 6 9 17 4 12"></polyline></svg>Ingreso: 18 a 85 años.</li>
+            <li style="display:flex;gap:8px;font-size:13px;color:#4f5b70"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#15753a" stroke-width="2" style="flex:none"><polyline points="20 6 9 17 4 12"></polyline></svg>Permanencia hasta 90 años.</li>
+            <li style="display:flex;gap:8px;font-size:13px;color:#4f5b70"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#d52b20" stroke-width="2" style="flex:none"><path d="M9 9l6 6M15 9l-6 6"></path></svg>Sin cobertura de incapacidad.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:{{ sectionPad }}">
+    <div style="max-width:1180px;margin:0 auto;display:grid;grid-template-columns:{{ grid2 }};align-items:stretch;gap:25px">
+      <div style="padding:35px;border-radius:{{ cardRadius }};background:linear-gradient(145deg,#fff1e8,#fff);border:1px solid rgba(244,81,11,0.2)">
+        <span style="display:inline-flex;align-items:center;gap:8px;margin-bottom:14px;padding:8px 15px;border-radius:999px;background:#eaf3ff;color:#073d98;font-size:12px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l7 3v6c0 5-3 8-7 9-4-1-7-4-7-9V6l7-3z"></path></svg>
+          Condiciones
+        </span>
+        <h2 style="font-size:{{ h2Size }};font-weight:800;color:#031f52;margin:0 0 20px">Deducibles</h2>
+        <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px">
+          <li style="display:flex;gap:10px;font-size:14px;color:#4f5b70">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#f4510b" stroke-width="1.7" style="flex:none"><rect x="3" y="8" width="18" height="11" rx="1"></rect><path d="M8 8V6c0-1 .8-1.8 1.8-1.8h4.4C15.2 4.2 16 5 16 6v2"></path></svg>
+            <span><strong style="color:#031f52">Desempleo involuntario:</strong> 2 meses de deducible.</span>
+          </li>
+          <li style="display:flex;gap:10px;font-size:14px;color:#4f5b70">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#f4510b" stroke-width="1.7" style="flex:none"><path d="M12 21c-3 0-5-2-5-5 0-3 2-5 3-8 1 2 2 3 2 5 1-1 1-3 0-5 3 2 5 5 5 8 0 3-2 5-5 5z"></path></svg>
+            <span><strong style="color:#031f52">Muerte por cualquier causa:</strong> sin deducible.</span>
+          </li>
+          <li style="display:flex;gap:10px;font-size:14px;color:#4f5b70">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#f4510b" stroke-width="1.7" style="flex:none"><circle cx="12" cy="5" r="1.6"></circle><path d="M12 8v4M5 10l7 1 7-1M9 21l3-7 3 7"></path></svg>
+            <span><strong style="color:#031f52">Incapacidad total y permanente:</strong> sin deducible.</span>
+          </li>
+          <li style="display:flex;gap:10px;font-size:14px;color:#4f5b70">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#f4510b" stroke-width="1.7" style="flex:none"><path d="M3 12h4l2-7 4 14 2-7h6"></path></svg>
+            <span><strong style="color:#031f52">Enfermedades catastróficas:</strong> sin deducible, según plan.</span>
+          </li>
+        </ul>
+      </div>
+      <div style="display:flex;flex-direction:column;justify-content:center;padding:35px;border-radius:{{ cardRadius }};background:linear-gradient(135deg,#031f52,#0756ca);color:#fff">
+        <div style="display:grid;width:52px;height:52px;place-items:center;margin-bottom:16px;border-radius:16px;background:#fff1e8;color:#ff650f"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 4l9 16H3z"></path><path d="M12 10v4M12 16.5v.01"></path></svg></div>
+        <h3 style="margin:0 0 12px;font-size:22px">Nota importante</h3>
+        <p style="margin:0;color:rgba(255,255,255,0.8);font-size:14px;line-height:1.6">Las coberturas, edades, requisitos, límites, exclusiones, deducibles y documentos están sujetos a las condiciones establecidas en la póliza vigente. La indemnización procederá después de verificar la documentación y el cumplimiento de las condiciones del seguro.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto" style="padding:{{ sectionPad }};background:#f6f8fb">
+    <div style="max-width:1180px;margin:0 auto;display:grid;grid-template-columns:{{ grid2 }};align-items:center;gap:55px">
+      <div>
+        <span style="display:inline-flex;align-items:center;gap:8px;margin-bottom:14px;padding:8px 15px;border-radius:999px;background:#eaf3ff;color:#073d98;font-size:12px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 12a8 8 0 1 1 3 6.2L4 20l1.3-3.6A8 8 0 0 1 4 12z"></path></svg>
+          Asesoría personalizada
+        </span>
+        <h2 style="font-size:{{ h2Size }};font-weight:800;color:#031f52;margin:0 0 14px">Protege tu crédito y la tranquilidad de tu familia</h2>
+        <p style="color:#4f5b70;font-size:15px;line-height:1.6;margin:0 0 24px">Completa el formulario y un asesor se pondrá en contacto contigo para explicarte las coberturas disponibles.</p>
+        <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px">
+          <li style="display:flex;align-items:center;gap:13px;color:#4f5b70;font-size:14px">
+            <span style="display:grid;width:32px;height:32px;place-items:center;border-radius:999px;background:#edf9f1;color:#15753a;flex:none"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+            Información clara sobre las coberturas.
+          </li>
+          <li style="display:flex;align-items:center;gap:13px;color:#4f5b70;font-size:14px">
+            <span style="display:grid;width:32px;height:32px;place-items:center;border-radius:999px;background:#edf9f1;color:#15753a;flex:none"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+            Orientación sobre requisitos y documentos.
+          </li>
+          <li style="display:flex;align-items:center;gap:13px;color:#4f5b70;font-size:14px">
+            <span style="display:grid;width:32px;height:32px;place-items:center;border-radius:999px;background:#edf9f1;color:#15753a;flex:none"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+            Atención personalizada.
+          </li>
+        </ul>
+      </div>
+      <form onSubmit="{{ handleSubmit }}" style="padding:36px;border-radius:24px;background:#fff;box-shadow:0 18px 45px rgba(3,31,82,0.14)">
+        <h3 style="margin:0 0 6px;color:#031f52;font-size:22px">Solicita más información</h3>
+        <p style="margin:0 0 22px;color:#4f5b70;font-size:14px">Déjanos tus datos para comunicarnos contigo.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <label style="color:#031f52;font-size:12px;font-weight:700">Nombres y apellidos</label>
+            <input type="text" placeholder="Ej. Gustavo Proaño" required="" style="min-height:48px;padding:10px 14px;border:1px solid #dce2ea;border-radius:12px;color:#182238">
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <label style="color:#031f52;font-size:12px;font-weight:700">Teléfono</label>
+            <input type="tel" placeholder="Ej. 099 999 9999" required="" style="min-height:48px;padding:10px 14px;border:1px solid #dce2ea;border-radius:12px;color:#182238">
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <label style="color:#031f52;font-size:12px;font-weight:700">Correo electrónico</label>
+            <input type="email" placeholder="correo@ejemplo.com" required="" style="min-height:48px;padding:10px 14px;border:1px solid #dce2ea;border-radius:12px;color:#182238">
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <label style="color:#031f52;font-size:12px;font-weight:700">Tipo de crédito</label>
+            <select required="" style="min-height:48px;padding:10px 14px;border:1px solid #dce2ea;border-radius:12px;color:#182238">
+              <option value="">Selecciona una opción</option>
+              <option value="vivienda">Crédito de vivienda</option>
+              <option value="consumo">Crédito de consumo</option>
+              <option value="microcredito">Microcrédito</option>
+              <option value="anticipo">Anticipo de sueldo</option>
+              <option value="otro">Otro</option>
+            </select>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;grid-column:1/-1">
+            <label style="color:#031f52;font-size:12px;font-weight:700">Mensaje</label>
+            <textarea placeholder="Cuéntanos cómo podemos ayudarte" style="min-height:100px;padding:10px 14px;border:1px solid #dce2ea;border-radius:12px;color:#182238;resize:vertical"></textarea>
+          </div>
+        </div>
+        <label style="display:flex;align-items:flex-start;gap:10px;margin:17px 0;color:#4f5b70;font-size:12px">
+          <input type="checkbox" required="" style="margin-top:3px">
+          Autorizo el tratamiento de mis datos para recibir información relacionada con el seguro solicitado.
+        </label>
+        <button type="submit" style="display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border:none;border-radius:999px;background:linear-gradient(135deg,#ff650f,#f4510b);color:#fff;font-weight:700;font-size:14px;cursor:pointer">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="1.8"><path d="M22 2L11 13"></path><path d="M22 2l-7 20-4-9-9-4z"></path></svg>
+          Enviar solicitud
+        </button>
+        <div style="display:{{ formMessageDisplay }};margin-top:15px;padding:12px 15px;border-radius:12px;background:#edf9f1;color:#15753a;font-size:13px;font-weight:600">Tu solicitud ha sido registrada correctamente.</div>
+      </form>
+    </div>
+  </section>
+
+  <footer style="padding:60px 0 25px;background:#031f52;color:#fff">
+    <div style="max-width:1180px;margin:0 auto;padding:0 20px">
+      <div style="display:grid;grid-template-columns:{{ grid3 }};gap:45px;margin-bottom:40px">
+        <div>
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px">
+            <span style="display: grid; width: 44px; height: 44px; place-items: center; border-radius: 14px; background: url(&quot;./logo-grande-sin-findo-msdqwqmu-9d8z.png&quot;) center / cover no-repeat; color: #fff"></span>
+            <span style="display:flex;flex-direction:column;line-height:1.1;font-weight:800">Grupo Mancheno<small style="margin-top:3px;color:#ff650f;font-size:11px;letter-spacing:0.04em;text-transform:uppercase;font-weight:600">Más que seguros, tu mejor amigo</small></span>
+          </div>
+          <p style="max-width:400px;margin:0;color:rgba(255,255,255,0.68);font-size:13.5px;line-height:1.6">Acompañamos a personas, familias y empresas con asesoría especializada para elegir soluciones de protección adecuadas a sus necesidades.</p>
+        </div>
+        <div>
+          <h3 style="margin:0 0 16px;font-size:15px">Enlaces rápidos</h3>
+          <nav style="display:flex;flex-direction:column;gap:10px">
+            <a href="#cobertura" style="color:rgba(255,255,255,0.68);font-size:13.5px">¿A quién cubre?</a>
+            <a href="#beneficios" style="color:rgba(255,255,255,0.68);font-size:13.5px">Coberturas</a>
+            <a href="#documentos" style="color:rgba(255,255,255,0.68);font-size:13.5px">Documentos</a>
+            <a href="#edades" style="color:rgba(255,255,255,0.68);font-size:13.5px">Edades</a>
+          </nav>
+        </div>
+        <div>
+          <h3 style="margin:0 0 16px;font-size:15px">Síguenos</h3>
+          <div style="display:flex;gap:10px">
+            <a href="https://www.facebook.com/GrupoManchenoAsesores/?locale=es_LA" style="display: grid; width: 40px; height: 40px; place-items: center; border: 1px solid rgba(255,255,255,0.16); border-radius: 12px; font-size: 13px; font-weight: 700; background: linear-gradient(180deg, #2A53C1, #28211a)">f</a>
+            <a href="https://www.linkedin.com/feed/" style="display: grid; width: 40px; height: 40px; place-items: center; border: 1px solid rgba(255,255,255,0.16); border-radius: 12px; font-size: 13px; font-weight: 700; background: linear-gradient(180deg, #2AABC1, #28211a)">in</a>
+            <a href="https://www.instagram.com/grupo_mancheno/" style="display: grid; width: 40px; height: 40px; place-items: center; border: 1px solid rgba(255,255,255,0.16); border-radius: 12px; font-size: 12px; font-weight: 700; background: linear-gradient(180deg, #AA2AC1, #28211a)">Ig</a>
+            
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;padding-top:24px;border-top:1px solid rgba(255,255,255,0.12)">
+        <p style="margin:0;color:rgba(255,255,255,0.56);font-size:12px">© {{ year }} Grupo Mancheno. Todos los derechos reservados.</p>
+        <p style="margin:0;color:rgba(255,255,255,0.56);font-size:12px">Información referencial sujeta a la póliza vigente.</p>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/593999999999?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20Seguro%20de%20Desgravamen." target="_blank" rel="noopener noreferrer" style="position:fixed;right:24px;bottom:24px;z-index:900;display:grid;width:60px;height:60px;place-items:center;border-radius:999px;background:#25D366;box-shadow:0 15px 32px rgba(37,211,102,0.35)">
+    <svg viewBox="0 0 24 24" width="28" height="28" fill="#fff"><path d="M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2zm5.8 14.2c-.2.6-1.3 1.2-1.9 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5.2.5.7 1.8.8 1.9.1.2.1.3 0 .5-.1.2-.1.3-.3.5l-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.6-.1.2.1 1.5.7 1.7.8.2.1.4.2.4.3.1.2.1.7-.1 1.2z"></path></svg>
+  </a>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;layout&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;Desktop&quot;,&quot;options&quot;:[&quot;Desktop&quot;,&quot;Mobile (9:16)&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Tweaks&quot;},&quot;shape&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;Suave&quot;,&quot;options&quot;:[&quot;Suave&quot;,&quot;Angular&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Tweaks&quot;},&quot;energy&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;Expresivo&quot;,&quot;options&quot;:[&quot;Expresivo&quot;,&quot;Sobrio&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Tweaks&quot;}}">
+class Component extends DCLogic {
+  state = { scrolled: false, menuOpen: false, formSent: false };
+
+  componentDidMount() {
+    this._onScroll = () => this.setState({ scrolled: window.scrollY > 40 });
+    window.addEventListener('scroll', this._onScroll);
+  }
+  componentWillUnmount() {
+    window.removeEventListener('scroll', this._onScroll);
+  }
+
+  renderVals() {
+    const mobile = this.props.layout === 'Mobile (9:16)';
+    const expresivo = (this.props.energy ?? 'Expresivo') === 'Expresivo';
+    const suave = (this.props.shape ?? 'Suave') === 'Suave';
+    const h1Base = expresivo ? 52 : 38;
+    const scrolled = this.state.scrolled;
+    return {
+      grid2: mobile ? '1fr' : '1fr 1fr',
+      grid3: mobile ? '1fr' : 'repeat(3,1fr)',
+      grid4: mobile ? '1fr' : 'repeat(4,1fr)',
+      sectionPad: mobile ? '56px 20px' : '90px 64px',
+      heroPad: mobile ? '110px 20px 60px' : '145px 64px 95px',
+      headerPad: mobile ? '12px 0' : (scrolled ? '9px 0' : '15px 0'),
+      headerBg: scrolled ? 'rgba(255,255,255,0.96)' : 'transparent',
+      headerColor: scrolled ? '#031f52' : '#fff',
+      headerShadow: scrolled ? '0 8px 24px rgba(3,31,82,0.08)' : 'none',
+      navDisplay: mobile ? 'none' : 'flex',
+      h1Size: mobile ? (expresivo ? '34px' : '28px') : h1Base + 'px',
+      h2Size: mobile ? '22px' : '32px',
+      cardRadius: suave ? '22px' : '6px',
+      imgRadius: suave ? '30px' : '8px',
+      btnRadius: suave ? '999px' : '4px',
+      waveDisplay: expresivo ? 'block' : 'none',
+      year: new Date().getFullYear(),
+      formMessageDisplay: this.state.formSent ? 'block' : 'none',
+      toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
+      handleSubmit: (e) => {
+        e.preventDefault();
+        this.setState({ formSent: true });
+        clearTimeout(this._t);
+        this._t = setTimeout(() => this.setState({ formSent: false }), 6000);
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>
